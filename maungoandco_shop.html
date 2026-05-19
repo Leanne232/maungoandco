@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maungo & Co. Shop</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+background:#fff6f6;
+color:black;
+}
+
+/* NAVBAR */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.logo-icon{
+width:10px;
+height:10px;
+border-radius:50%;
+background:#b58c76;
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:bold;
+}
+
+.logo-text{
+font-size:18px;
+}
+
+.logo-text span{
+display:block;
+font-size:12px;
+opacity:0.7;
+}
+
+.nav-links{
+display:flex;
+gap:40px;
+list-style:none;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#965314;
+font-size:15px;
+}
+
+.order-btn{
+background:#b58c76;
+padding:12px 24px;
+border-radius:25px;
+color:white;
+text-decoration:none;
+}
+
+
+.menu-section{
+padding:80px 60px;
+
+    background:#965314;
+    text-align:center;
+    padding:80px 20px;
+    color:white;
+
+}
+
+.menu-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.menu-title h2{
+font-size:48px;
+font-family:Georgia, serif;
+margin-bottom:10px;
+}
+
+.menu-title p{
+color:#aab4c6;
+}
+
+/* CATEGORY */
+
+.menu-category{
+margin-bottom:40px;
+}
+
+.menu-category h3{
+font-size:26px;
+font-family:Georgia, serif;
+}
+
+.menu-category p{
+color:#8fa0b8;
+margin-top:6px;
+}
+
+/* CARDS */
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+margin-top:30px;
+}
+
+.menu-card{
+background:#b58c76;
+border-radius:16px;
+padding:20px;
+display:flex;
+align-items:center;
+gap:18px;
+}
+
+.menu-card img{
+width:60px;
+height:60px;
+border-radius:12px;
+object-fit:cover;
+}
+
+
+
+.menu-info h4{
+margin:0;
+font-size:18px;
+}
+
+.menu-info p{
+margin-top:6px;
+font-size:14px;
+color:black;
+}
+
+.price{
+font-weight:bold;
+color:#e2c9b5;
+}
+
+.popular{
+display:inline-block;
+margin-top:6px;
+background:#f2b200;
+color:#000;
+font-size:12px;
+padding:3px 8px;
+border-radius:10px;
+}
+
+
+
+    
+    button {
+    background: #ff9800;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+    .add-cart-btn:hover {
+        opacity: 0.85;
+    }
+
+
+.btn-primary{
+background:#916b56;
+padding:14px 28px;
+border-radius:30px;
+text-decoration:none;
+color:white;
+}
+
+.btn-outline{
+border:1px solid #916b56;
+padding:14px 28px;
+border-radius:30px;
+text-decoration:none;
+color:#b58c76;
+}
+
+/* IMAGE */
+
+.hero-image{
+width:350px;
+height:350px;
+border-radius:50%;
+overflow:hidden;
+}
+
+.hero-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+.bottom-bar{
+    height:8px;
+    background:#b58a6b;
+}
+
+
+footer{
+    background:#7b5b4b;
+    color:white;
+    padding:50px 80px;
+}
+
+.footer-top{
+    display:grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap:50px;
+}
+
+.footer-logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:bold;
+    font-size:20px;
+}
+
+.footer-about{
+    margin-top:15px;
+    line-height:1.6;
+    max-width:300px;
+}
+
+.social-icons{
+    margin-top:20px;
+}
+
+.social-icons span{
+    display:inline-block;
+    width:35px;
+    height:35px;
+    border-radius:50%;
+    background:#965314;
+    text-align:center;
+    line-height:35px;
+    margin-right:10px;
+}
+
+.footer-column h3{
+    margin-bottom:15px;
+}
+
+.footer-column a{
+    display:block;
+    text-decoration:none;
+    color:white;
+    margin-bottom:10px;
+    font-size:14px;
+}
+
+.divider{
+    margin:40px 0;
+    border-top:1px solid rgba(255,255,255,0.3);
+}
+
+.footer-middle{
+    display:grid;
+    grid-template-columns:1fr 1fr 1fr;
+    gap:50px;
+}
+
+.footer-middle h4{
+    margin-bottom:10px;
+    letter-spacing:1px;
+}
+
+.footer-bottom{
+    display:flex;
+    justify-content:space-between;
+    margin-top:40px;
+    font-size:14px;
+}
+
+.footer-bottom a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+    <div class="logo-icon"></div>
+<div class="logo-text">
+Maungo & Co
+<span>Strawberry store</span>
+</div>
+</div>
+
+<ul class="nav-links">
+<li><a href="#">Menu</a></li>
+<li><a href="#">Our Story</a></li>
+<li><a href="#">Catering</a></li>
+<li><a href="#">Shop</a></li>
+</ul>
+
+<a class="order-btn" href="#">Order Online</a>
+</nav>
+
+
+<section class="menu-section">
+
+<div class="menu-title">
+<h2>Shop Online</h2>
+<p>Handcrafted strawberries, fresh-baked goods, made with love</p>
+</div>
+
+<div class="menu-category">
+<h3>Strawberries</h3>
+<p>Crafted with our signature chocolate</p>
+</div>
+
+<div class="menu-grid">
+
+<!-- CARD 1 -->
+
+<div class="menu-card">
+<img src="C:\Users\USER\OneDrive\Downloads\maungoandco\images\cocoa kisses 1.jpeg" alt="">
+
+<div class="menu-info">
+<h4>Cocoa Kisses</h4>
+<p>Rich, bold, and sweet</p>
+</div><br><br>
+<div class="price">ZAR 65.00</div><br>
+
+        <button onclick="addToCart('Cocoa Kisses', 65)">Add</button>
+</div>
+
+<div class="menu-card">
+<img src="cortado.jpg" alt="">
+<div class="menu-info">
+<h4>Oreo Choc Delight</h4>
+<p>Creamy Crunch Bliss </p>
+</div><br>
+<div class="price">ZAR 70.00</div>
+<button onclick="addToCart('Oreo Choc Delight', 70)">Add</button>
+</div>
+
+<!-- CARD 3 -->
+
+<div class="menu-card">
+<img src="C:\Users\USER\OneDrive\Downloads\maungoandco\images\tartlets 1.jpeg" alt="">
+<div class="menu-info">
+<h4>Tartlets</h4>
+<p>Handmade Tartlets</p>
+<span class="popular">Popular</span>
+</div>
+<div class="price">ZAR 50.00</div>
+<button onclick="addToCart('Tartlets', 50)">Add</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="menu-section">
+
+<div class="menu-category">
+<h3>Baked Goods</h3>
+<p>Handmade crafts indulgence</p>
+</div>
+
+
+<div class="menu-grid">
+
+<!-- CARD 1 -->
+
+<div class="menu-card">
+<img src="C:\Users\USER\OneDrive\Downloads\maungoandco\images\cocoa kisses 1.jpeg" alt="">
+
+<div class="menu-info">
+<h4>Tartlets</h4>
+<p>Oreo, Strawberry, Blueberry tartlets (box of 6)</p>
+</div><br><br>
+<div class="price">ZAR 135.00</div><br>
+
+        <button onclick="addToCart('Tartlet', 135)">Add</button>
+</div>
+
+<div class="menu-card">
+<img src="cortado.jpg" alt="">
+<div class="menu-info">
+<h4>Shortcake Jar</h4>
+<p>Strawberry, Blueberry, Oreo, Vanilla </p>
+</div><br>
+<div class="price">ZAR 60.00</div>
+<button onclick="addToCart('Shortcake Jar', 60)">Add</button>
+</div>
+
+<!-- CARD 3 -->
+
+<div class="menu-card">
+<img src="C:\Users\USER\OneDrive\Downloads\maungoandco\images\tartlets 1.jpeg" alt="">
+<div class="menu-info">
+<h4>Muffins (Box of 4)/h4>
+<p>Mixed Berry, Blueberry and Lemon zest</p>
+<span class="popular">Popular</span>
+</div>
+<div class="price">ZAR 65.00</div>
+<button onclick="addToCart('Muffins', 65)">Add</button>
+</div>
+
+</div>
+</section>
+
+
+<section class="menu-section">
+
+<div class="menu-category">
+<h3>Jams</h3>
+<p>Handmade crafts indulgence</p>
+</div>
+
+
+<div class="menu-grid">
+    <div class="menu-card">
+<img src="C:\Users\USER\OneDrive\Downloads\maungoandco\images\cocoa kisses 1.jpeg" alt="">
+
+<div class="menu-info">
+<h4>Strawberry jam</h4>
+<p>290g</p>
+</div><br><br>
+<div class="price">ZAR 40.00</div><br>
+
+        <button onclick="addToCart('StrawberryJam', 135)">Add</button>
+</div>
+
+<div class="menu-card">
+<img src="cortado.jpg" alt="">
+<div class="menu-info">
+<h4>Blueberry  Jam</h4>
+<p>290g </p>
+</div><br>
+<div class="price">ZAR 50.00</div>
+<button onclick="addToCart('BlueberryJam', 50)">Add</button>
+</div>
+</div>
+</section>
+
+
+
+</body>
+</html>

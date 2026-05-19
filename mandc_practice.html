@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Strawberry Shop</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #8B4A14;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    padding: 40px;
+}
+
+h1 {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #ddd;
+    margin-bottom: 40px;
+}
+
+.menu {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #c89b7b;
+    border-radius: 20px;
+    padding: 20px;
+    width: 300px;
+    color: black;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.card img {
+    width: 70px;
+    height: 70px;
+    border-radius: 15px;
+}
+
+.info {
+    flex: 1;
+    text-align: left;
+}
+
+.price {
+    font-weight: bold;
+}
+
+button {
+    background: #ff9800;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cart {
+    margin-top: 40px;
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 20px;
+    width: 300px;
+    margin-left: auto;
+    margin-right: auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Our Menu</h1>
+    <p class="subtitle">Handcrafted strawberries, fresh-baked goods</p>
+
+    <h2>Strawberries</h2>
+
+    <div class="menu">
+
+        <div class="card">
+            <img src="https://via.placeholder.com/70">
+            <div class="info">
+                <h3>Cocoa Kisses</h3>
+                <p>Rich, bold, sweet</p>
+                <p class="price">ZAR 65</p>
+                <button onclick="addToCart('Cocoa Kisses', 65)">Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/70">
+            <div class="info">
+                <h3>Oreo Choc Delight</h3>
+                <p>Creamy crunch bliss</p>
+                <p class="price">ZAR 70</p>
+                <button onclick="addToCart('Oreo Choc Delight', 70)">Add</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="https://via.placeholder.com/70">
+            <div class="info">
+                <h3>Tartlets</h3>
+                <p>Handmade tartlets</p>
+                <p class="price">ZAR 50</p>
+                <button onclick="addToCart('Tartlets', 50)">Add</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="cart">
+        <h3>Cart</h3>
+        <ul id="cartList"></ul>
+        <p><strong>Total: R<span id="total">0</span></strong></p>
+    </div>
+
+</div>
+
+<script>
+// Load cart from JSON (localStorage)
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function saveCart() {
+    localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function addToCart(name, price) {
+    cart.push({ name: name, price: price });
+    saveCart();
+    displayCart();
+}
+
+function displayCart() {
+    const cartList = document.getElementById("cartList");
+    const totalEl = document.getElementById("total");
+
+    cartList.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(item => {
+        let li = document.createElement("li");
+        li.textContent = `${item.name} - R${item.price}`;
+        cartList.appendChild(li);
+        total += item.price;
+    });
+
+    totalEl.textContent = total;
+}
+
+// Initialize cart on load
+displayCart();
+</script>
+
+</body>
+</html>
